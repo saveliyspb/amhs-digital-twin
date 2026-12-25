@@ -1,0 +1,872 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Experiments>
+	<ParamVariationExperiment ActiveObjectClassId="1796752924819">
+		<Id>1797800000101</Id>
+		<Name><![CDATA[BufferCalib]]></Name>
+		<CommandLineArguments/>
+		<InitialSetupCode>// автозапуск серии через 2 с после открытия окна (кнопку запуска нажимать не нужно)
+new Thread(() -&gt; { try { Thread.sleep(2000); } catch (InterruptedException e) {} run(); }).start();</InitialSetupCode>
+		<MaximumMemory>4096</MaximumMemory>
+		<RandomNumberGenerationType>randomSeed</RandomNumberGenerationType>
+		<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+		<AfterSimulationRunCode>root.saveSummary("experiments_calib.csv");   // итоги прогона</AfterSimulationRunCode>
+		<SeedValue>1</SeedValue>
+		<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+		<VmArgs/>
+		<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+		<AllowParallelEvaluations>true</AllowParallelEvaluations>
+		<UseFreeformParameters>true</UseFreeformParameters>
+		<NumberOfRuns>25</NumberOfRuns>
+		<FreeformParamValue>
+			<Id>1796800000211</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[500]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000212</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000213</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000303</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000304</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000502</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[1]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000601</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[true]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000701</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[0]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000702</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA["calib_buf" + new int[]{0, 1, 2, 3, 5}[index % 5] + "_" + (index / 5 + 1) + "_" + System.currentTimeMillis() / 1000 % 100000 + ".csv"]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000703</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1797800000051</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[new int[]{0, 1, 2, 3, 5}[index % 5]]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000211</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000212</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000213</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000303</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000304</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000502</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000601</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000701</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000702</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000703</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1797800000051</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<ModelTimeProperties>
+			<StopOption>Stop at specified time</StopOption>
+			<InitialDate>1796688000000</InitialDate>
+			<InitialTime>0.0</InitialTime>
+			<FinalDate>1796778000000</FinalDate>
+			<FinalTime>90000.0</FinalTime>
+		</ModelTimeProperties>
+		<PresentationProperties>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<Title>OHTser : BufferCalib</Title>
+			<EnableDeveloperPanel>true</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+		</PresentationProperties>
+		<ReplicationsProperties>
+			<UseReplication>false</UseReplication>
+			<FixedReplicationsNumber>true</FixedReplicationsNumber>
+			<ReplicationPerIteration>3</ReplicationPerIteration>
+			<MinimumReplication>2</MinimumReplication>
+			<MaximumReplication>10</MaximumReplication>
+			<ConfidenceLevel>LEVEL_80</ConfidenceLevel>
+			<ErrorPercent>0.5</ErrorPercent>
+			<ExpressionForConfidenceComputation>0</ExpressionForConfidenceComputation>
+		</ReplicationsProperties>
+	</ParamVariationExperiment>
+	<SimulationExperiment ActiveObjectClassId="1796752924819">
+		<Id>1796800000831</Id>
+		<Name><![CDATA[Demo3D]]></Name>
+		<CommandLineArguments/>
+		<MaximumMemory>4096</MaximumMemory>
+		<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+		<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+		<SeedValue>1</SeedValue>
+		<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+		<VmArgs/>
+		<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+		<Presentation>
+			<Text>
+				<Id>1796800000832</Id>
+				<Name><![CDATA[text]]></Name>
+				<X>50</X>
+				<Y>30</Y>
+				<Label>
+					<X>10</X>
+					<Y>0</Y>
+				</Label>
+				<PublicFlag>true</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<EmbeddedIcon>false</EmbeddedIcon>
+				<Z>0</Z>
+				<Rotation>0.0</Rotation>
+				<Color>-12490271</Color>
+				<Text><![CDATA[OHT]]></Text>
+				<Font>
+					<Name><![CDATA[SansSerif]]></Name>
+					<Size>24</Size>
+					<Style>0</Style>
+				</Font>
+				<Alignment>LEFT</Alignment>
+			</Text>
+		</Presentation>
+		<Parameters>
+			<Parameter>
+				<ParameterName>writeJournal</ParameterName>
+				<ParameterValue Class="CodeValue">
+					<Code><![CDATA[false]]></Code>
+				</ParameterValue>
+			</Parameter>
+			<Parameter>
+				<ParameterName>zcuMode</ParameterName>
+				<ParameterValue Class="CodeValue">
+					<Code><![CDATA[0]]></Code>
+				</ParameterValue>
+			</Parameter>
+			<Parameter>
+				<ParameterName>nOHT</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>hoistTime</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>warmup</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>t2t</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>bufferDwellMean</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>toolRule</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>journalName</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>flowMult</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>bufferNear</ParameterName>
+			</Parameter>
+		</Parameters>
+		<PresentationProperties>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<ExecutionMode>realTimeScaled</ExecutionMode>
+			<Title>OHTser : Demo3D</Title>
+			<EnableDeveloperPanel>true</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+			<RealTimeScale>10.0</RealTimeScale>
+		</PresentationProperties>
+		<ModelTimeProperties>
+			<StopOption>Stop at specified time</StopOption>
+			<InitialDate>1796688000000</InitialDate>
+			<InitialTime>0.0</InitialTime>
+			<FinalDate>1796778000000</FinalDate>
+			<FinalTime>90000.0</FinalTime>
+		</ModelTimeProperties>
+		<BypassInitialScreen>true</BypassInitialScreen>
+	</SimulationExperiment>
+	<ParamVariationExperiment ActiveObjectClassId="1796752924819">
+		<Id>1797800000104</Id>
+		<Name><![CDATA[FleetFree]]></Name>
+		<CommandLineArguments/>
+		<InitialSetupCode>// автозапуск серии через 2 с после открытия окна (кнопку запуска нажимать не нужно)
+new Thread(() -&gt; { try { Thread.sleep(2000); } catch (InterruptedException e) {} run(); }).start();</InitialSetupCode>
+		<MaximumMemory>4096</MaximumMemory>
+		<RandomNumberGenerationType>randomSeed</RandomNumberGenerationType>
+		<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+		<AfterSimulationRunCode>root.saveSummary("experiments_fleet.csv");   // итоги прогона</AfterSimulationRunCode>
+		<SeedValue>1</SeedValue>
+		<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+		<VmArgs/>
+		<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+		<AllowParallelEvaluations>true</AllowParallelEvaluations>
+		<UseFreeformParameters>true</UseFreeformParameters>
+		<NumberOfRuns>70</NumberOfRuns>
+		<FreeformParamValue>
+			<Id>1796800000211</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[new int[]{500, 160, 200, 150, 120, 100, 300, 140, 130, 90, 80, 70, 60, 50}[index % 14]]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000212</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000213</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000303</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000304</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000502</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[0]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000601</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[false]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000701</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[0]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000702</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA["-"]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000703</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1797800000051</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[3]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000211</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000212</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000213</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000303</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000304</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000502</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000601</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000701</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000702</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000703</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1797800000051</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<ModelTimeProperties>
+			<StopOption>Stop at specified time</StopOption>
+			<InitialDate>1796688000000</InitialDate>
+			<InitialTime>0.0</InitialTime>
+			<FinalDate>1796734800000</FinalDate>
+			<FinalTime>46800.0</FinalTime>
+		</ModelTimeProperties>
+		<PresentationProperties>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<Title>OHTser : FleetFree</Title>
+			<EnableDeveloperPanel>true</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+		</PresentationProperties>
+		<ReplicationsProperties>
+			<UseReplication>false</UseReplication>
+			<FixedReplicationsNumber>true</FixedReplicationsNumber>
+			<ReplicationPerIteration>3</ReplicationPerIteration>
+			<MinimumReplication>2</MinimumReplication>
+			<MaximumReplication>10</MaximumReplication>
+			<ConfidenceLevel>LEVEL_80</ConfidenceLevel>
+			<ErrorPercent>0.5</ErrorPercent>
+			<ExpressionForConfidenceComputation>0</ExpressionForConfidenceComputation>
+		</ReplicationsProperties>
+	</ParamVariationExperiment>
+	<ParamVariationExperiment ActiveObjectClassId="1796752924819">
+		<Id>1797800000103</Id>
+		<Name><![CDATA[FleetStops]]></Name>
+		<CommandLineArguments/>
+		<InitialSetupCode>// автозапуск серии через 2 с после открытия окна (кнопку запуска нажимать не нужно)
+new Thread(() -&gt; { try { Thread.sleep(2000); } catch (InterruptedException e) {} run(); }).start();</InitialSetupCode>
+		<MaximumMemory>4096</MaximumMemory>
+		<RandomNumberGenerationType>randomSeed</RandomNumberGenerationType>
+		<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+		<AfterSimulationRunCode>root.saveSummary("experiments_fleet.csv");   // итоги прогона</AfterSimulationRunCode>
+		<SeedValue>1</SeedValue>
+		<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+		<VmArgs/>
+		<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+		<AllowParallelEvaluations>true</AllowParallelEvaluations>
+		<UseFreeformParameters>true</UseFreeformParameters>
+		<NumberOfRuns>168</NumberOfRuns>
+		<FreeformParamValue>
+			<Id>1796800000211</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[new int[]{500, 160, 200, 180, 150, 120, 100, 300, 190, 170, 140, 130, 90, 88, 86, 84, 82, 80, 70, 60, 50}[index % 21]]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000212</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000213</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000303</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000304</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000502</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[1]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000601</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[false]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000701</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[0]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000702</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA["-"]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000703</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1797800000051</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[3]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000211</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000212</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000213</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000303</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000304</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000502</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000601</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000701</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000702</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000703</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1797800000051</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<ModelTimeProperties>
+			<StopOption>Stop at specified time</StopOption>
+			<InitialDate>1796688000000</InitialDate>
+			<InitialTime>0.0</InitialTime>
+			<FinalDate>1796734800000</FinalDate>
+			<FinalTime>46800.0</FinalTime>
+		</ModelTimeProperties>
+		<PresentationProperties>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<Title>OHTser : FleetStops</Title>
+			<EnableDeveloperPanel>true</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+		</PresentationProperties>
+		<ReplicationsProperties>
+			<UseReplication>false</UseReplication>
+			<FixedReplicationsNumber>true</FixedReplicationsNumber>
+			<ReplicationPerIteration>3</ReplicationPerIteration>
+			<MinimumReplication>2</MinimumReplication>
+			<MaximumReplication>10</MaximumReplication>
+			<ConfidenceLevel>LEVEL_80</ConfidenceLevel>
+			<ErrorPercent>0.5</ErrorPercent>
+			<ExpressionForConfidenceComputation>0</ExpressionForConfidenceComputation>
+		</ReplicationsProperties>
+	</ParamVariationExperiment>
+	<ParamVariationExperiment ActiveObjectClassId="1796752924819">
+		<Id>1797800000105</Id>
+		<Name><![CDATA[FlowGrowthB]]></Name>
+		<CommandLineArguments/>
+		<InitialSetupCode>// автозапуск серии через 2 с после открытия окна (кнопку запуска нажимать не нужно)
+new Thread(() -&gt; { try { Thread.sleep(2000); } catch (InterruptedException e) {} run(); }).start();</InitialSetupCode>
+		<MaximumMemory>4096</MaximumMemory>
+		<RandomNumberGenerationType>randomSeed</RandomNumberGenerationType>
+		<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+		<AfterSimulationRunCode>root.saveSummary("experiments_flow.csv");   // итоги прогона</AfterSimulationRunCode>
+		<SeedValue>1</SeedValue>
+		<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+		<VmArgs/>
+		<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+		<AllowParallelEvaluations>true</AllowParallelEvaluations>
+		<UseFreeformParameters>true</UseFreeformParameters>
+		<NumberOfRuns>128</NumberOfRuns>
+		<FreeformParamValue>
+			<Id>1796800000211</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[new int[]{500, 160, 500, 200, 180, 160, 500, 200, 180, 160, 500, 300, 250, 200, 180, 160}[index % 16]]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000212</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000213</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000303</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000304</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000502</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[1]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000601</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[false]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000701</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[0]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000702</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA["-"]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000703</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[new double[]{1.0, 1.0, 1.1, 1.1, 1.1, 1.1, 1.2, 1.2, 1.2, 1.2, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5}[index % 16]]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1797800000051</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[3]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000211</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000212</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000213</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000303</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000304</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000502</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000601</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000701</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000702</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000703</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1797800000051</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<ModelTimeProperties>
+			<StopOption>Stop at specified time</StopOption>
+			<InitialDate>1796688000000</InitialDate>
+			<InitialTime>0.0</InitialTime>
+			<FinalDate>1796734800000</FinalDate>
+			<FinalTime>46800.0</FinalTime>
+		</ModelTimeProperties>
+		<PresentationProperties>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<Title>OHTser : FlowGrowthB</Title>
+			<EnableDeveloperPanel>true</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+		</PresentationProperties>
+		<ReplicationsProperties>
+			<UseReplication>false</UseReplication>
+			<FixedReplicationsNumber>true</FixedReplicationsNumber>
+			<ReplicationPerIteration>3</ReplicationPerIteration>
+			<MinimumReplication>2</MinimumReplication>
+			<MaximumReplication>10</MaximumReplication>
+			<ConfidenceLevel>LEVEL_80</ConfidenceLevel>
+			<ErrorPercent>0.5</ErrorPercent>
+			<ExpressionForConfidenceComputation>0</ExpressionForConfidenceComputation>
+		</ReplicationsProperties>
+	</ParamVariationExperiment>
+	<SimulationExperiment ActiveObjectClassId="1796752924819">
+		<Id>1796752924827</Id>
+		<Name><![CDATA[Simulation]]></Name>
+		<CommandLineArguments/>
+		<MaximumMemory>4096</MaximumMemory>
+		<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+		<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+		<SeedValue>1</SeedValue>
+		<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+		<VmArgs/>
+		<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+		<Presentation>
+			<Text>
+				<Id>1796752924829</Id>
+				<Name><![CDATA[text]]></Name>
+				<X>50</X>
+				<Y>30</Y>
+				<Label>
+					<X>10</X>
+					<Y>0</Y>
+				</Label>
+				<PublicFlag>true</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<EmbeddedIcon>false</EmbeddedIcon>
+				<Z>0</Z>
+				<Rotation>0.0</Rotation>
+				<Color>-12490271</Color>
+				<Text><![CDATA[OHT]]></Text>
+				<Font>
+					<Name><![CDATA[SansSerif]]></Name>
+					<Size>24</Size>
+					<Style>0</Style>
+				</Font>
+				<Alignment>LEFT</Alignment>
+			</Text>
+		</Presentation>
+		<Parameters>
+			<Parameter>
+				<ParameterName>writeJournal</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>zcuMode</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>nOHT</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>hoistTime</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>warmup</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>t2t</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>bufferDwellMean</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>toolRule</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>journalName</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>flowMult</ParameterName>
+			</Parameter>
+			<Parameter>
+				<ParameterName>bufferNear</ParameterName>
+			</Parameter>
+		</Parameters>
+		<PresentationProperties>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<ExecutionMode>virtualTime</ExecutionMode>
+			<Title>OHTser : Simulation</Title>
+			<EnableDeveloperPanel>true</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+			<RealTimeScale>1.0</RealTimeScale>
+		</PresentationProperties>
+		<ModelTimeProperties>
+			<StopOption>Stop at specified time</StopOption>
+			<InitialDate>1796688000000</InitialDate>
+			<InitialTime>0.0</InitialTime>
+			<FinalDate>1796778000000</FinalDate>
+			<FinalTime>90000.0</FinalTime>
+		</ModelTimeProperties>
+		<BypassInitialScreen>true</BypassInitialScreen>
+	</SimulationExperiment>
+	<ParamVariationExperiment ActiveObjectClassId="1796752924819">
+		<Id>1797800000102</Id>
+		<Name><![CDATA[ToolRulesB]]></Name>
+		<CommandLineArguments/>
+		<InitialSetupCode>// автозапуск серии через 2 с после открытия окна (кнопку запуска нажимать не нужно)
+new Thread(() -&gt; { try { Thread.sleep(2000); } catch (InterruptedException e) {} run(); }).start();</InitialSetupCode>
+		<MaximumMemory>4096</MaximumMemory>
+		<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+		<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+		<AfterSimulationRunCode>root.saveSummary("experiments_tool_rules.csv");   // итоги прогона</AfterSimulationRunCode>
+		<SeedValue>1</SeedValue>
+		<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+		<VmArgs/>
+		<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+		<AllowParallelEvaluations>true</AllowParallelEvaluations>
+		<UseFreeformParameters>true</UseFreeformParameters>
+		<NumberOfRuns>6</NumberOfRuns>
+		<FreeformParamValue>
+			<Id>1796800000211</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[500]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000212</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000213</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000303</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000304</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000502</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[index / 3 == 0 ? 1 : 0]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000601</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[true]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000701</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[index % 3]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000702</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA["moves_rule" + (index % 3) + (index / 3 == 0 ? "_zcu" : "") + ".csv"]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1796800000703</Id>
+		</FreeformParamValue>
+		<FreeformParamValue>
+			<Id>1797800000051</Id>
+			<Expression Class="CodeValue">
+				<Code><![CDATA[3]]></Code>
+			</Expression>
+		</FreeformParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000211</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000212</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000213</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000303</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000304</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000502</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000601</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000701</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000702</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1796800000703</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<RangeVariationParamValue>
+			<Id>1797800000051</Id>
+			<Type><![CDATA[FIXED]]></Type>
+		</RangeVariationParamValue>
+		<ModelTimeProperties>
+			<StopOption>Stop at specified time</StopOption>
+			<InitialDate>1796688000000</InitialDate>
+			<InitialTime>0.0</InitialTime>
+			<FinalDate>1796778000000</FinalDate>
+			<FinalTime>90000.0</FinalTime>
+		</ModelTimeProperties>
+		<PresentationProperties>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<Title>OHTser : ToolRulesB</Title>
+			<EnableDeveloperPanel>true</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+		</PresentationProperties>
+		<ReplicationsProperties>
+			<UseReplication>false</UseReplication>
+			<FixedReplicationsNumber>true</FixedReplicationsNumber>
+			<ReplicationPerIteration>3</ReplicationPerIteration>
+			<MinimumReplication>2</MinimumReplication>
+			<MaximumReplication>10</MaximumReplication>
+			<ConfidenceLevel>LEVEL_80</ConfidenceLevel>
+			<ErrorPercent>0.5</ErrorPercent>
+			<ExpressionForConfidenceComputation>0</ExpressionForConfidenceComputation>
+		</ReplicationsProperties>
+	</ParamVariationExperiment>
+</Experiments>

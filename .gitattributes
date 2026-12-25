@@ -1,0 +1,7 @@
+# файлы AnyLogic и результаты прогонов хранятся без замены концов строк
+model/** -text
+results/** -text
+*.blend binary
+*.glb binary
+*.vsdx binary
+*.xlsx binary

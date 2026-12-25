@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Presentation>
+	<Rectangle>
+		<Id>1796843376605</Id>
+		<Name><![CDATA[vehicleBody]]></Name>
+		<X>-3.92</X>
+		<Y>-2.5</Y>
+		<Label>
+			<X>10</X>
+			<Y>10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>-6</Z>
+		<ZHeight>6</ZHeight>
+		<LineWidth>1</LineWidth>
+		<LineColor>-12566464</LineColor>
+		<LineMaterial>null</LineMaterial>
+		<LineStyle>SOLID</LineStyle>
+		<Width>7.84</Width>
+		<Height>5</Height>
+		<Rotation>0.0</Rotation>
+		<FillColor>-1</FillColor>
+		<FillColorCode>new Color(245, 245, 245)	</FillColorCode>
+		<FillMaterial>null</FillMaterial>
+	</Rectangle>
+	<Rectangle>
+		<Id>1796843420538</Id>
+		<Name><![CDATA[foupShape]]></Name>
+		<X>-2</X>
+		<Y>-2</Y>
+		<Label>
+			<X>10</X>
+			<Y>10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D</DrawMode>
+		<VisibleCode>loaded	</VisibleCode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>-9.5</Z>
+		<ZHeight>3.5</ZHeight>
+		<LineWidth>1</LineWidth>
+		<LineColor>-16777216</LineColor>
+		<LineMaterial>null</LineMaterial>
+		<LineStyle>SOLID</LineStyle>
+		<Width>4</Width>
+		<Height>4</Height>
+		<Rotation>0.0</Rotation>
+		<FillColor>-1</FillColor>
+		<FillColorCode>new Color(25, 25, 25)	</FillColorCode>
+		<FillMaterial>null</FillMaterial>
+	</Rectangle>
+</Presentation>

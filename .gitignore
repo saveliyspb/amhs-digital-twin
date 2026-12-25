@@ -1,0 +1,26 @@
+# рисунки: scripts/analyze_experiments.py строит их заново
+*.png
+results/figures/
+
+# вывод модели при запуске и служебные файлы AnyLogic
+model/*.csv
+model/run_log.txt
+model/debug.log
+model/*.autosave
+model/database/*
+!model/database/db.script
+!model/database/db.properties
+
+# исходные наборы данных скачиваются отдельно, см. data/README.md
+data/*.xlsx
+
+# Blender: резервные копии и результат экспорта
+*.blend[0-9]*
+blender/3d/
+
+# Python и ОС
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
+~$*
